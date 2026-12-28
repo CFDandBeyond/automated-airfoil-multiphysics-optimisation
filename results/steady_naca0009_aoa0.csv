@@ -1,0 +1,2 @@
+airfoil,angle_of_attack_deg,velocity_m_s,density_kg_m3,chord_m,reynolds_number,cl_final,cd_final,cm_final,cl_last20_mean,cd_last20_mean,cm_last20_mean,k_bounding_messages,status
+NACA0009,0.0,30.0,1.225,1.0,2053761.0372,0.0000452,0.0086023,0.0000230,-0.0000609,0.0086030,0.0000227,0,completed_preliminary
