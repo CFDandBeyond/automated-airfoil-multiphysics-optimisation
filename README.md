@@ -1,82 +1,51 @@
 # Automated Airfoil Multiphysics Optimisation
 
-An evolving Python-based framework for generating airfoil geometries, preparing CFD cases, and evaluating aerodynamic performance. The longer-term objective is to extend the workflow towards multidisciplinary design optimisation using surrogate modelling, structural analysis, and radar-cross-section (RCS) modelling.
-
-> **Project status:** The current work is focused on the aerodynamic workflow: parametric airfoil generation, mesh preparation with Gmsh, and CFD analysis with OpenFOAM. Surrogate modelling, optimisation, structural analysis, and RCS analysis are planned extensions, not yet presented as completed capabilities.
-
-## Motivation
-
-Airfoil design involves balancing competing requirements. Aerodynamic performance is one part of the problem; structural behaviour and electromagnetic signature can also matter depending on the application.
-
-This project is being developed as an automated framework that can progressively connect these analyses. The immediate goal is to establish a reliable and reproducible CFD workflow and generate a trustworthy dataset that can support later optimisation.
+A Python-based project to automate airfoil geometry generation, meshing and CFD analysis, with the longer-term aim of exploring aerodynamic, structural and radar-cross-section trade-offs.
 
 ## Current workflow
 
-The primary notebook, `notebooks/Main.ipynb`, is intended to document the main workflow:
+- Generate four-digit NACA airfoil coordinates in Python.
+- Create a C-grid mesh with Gmsh.
+- Set up and run steady incompressible CFD cases in OpenFOAM.
+- Extract lift, drag and pitching-moment coefficients, plus selected solver diagnostics.
+- Configure airfoil and angle-of-attack sweeps.
 
-1. **Geometry generation** – create four-digit NACA airfoil profiles using Python.
-2. **Mesh generation** – prepare computational meshes with Gmsh.
-3. **CFD case preparation** – generate OpenFOAM case files and configure the simulation.
-4. **CFD execution** – run the incompressible-flow solver using OpenFOAM.
-5. **Post-processing** – extract aerodynamic coefficients, including lift (`CL`), drag (`CD`), and pitching moment (`Cm`), alongside selected run diagnostics.
-6. **Parametric studies** – configure airfoil and angle-of-attack cases for systematic evaluation.
+The current test configuration runs **NACA 0009 at 0° angle of attack**. Ten candidate airfoils are defined in the notebook, but the full set has not yet been run.
 
-The workflow is under active development. A configured sweep or a defined set of candidate geometries should not be interpreted as evidence that every case has already been run or validated.
+## Latest recorded result
 
-## Repository structure
+One completed steady CFD run is currently recorded for NACA 0009:
 
-The repository is being organised around the following structure:
+| Parameter | Value |
+|---|---:|
+| Angle of attack | 0° |
+| Freestream velocity | 30 m/s |
+| Density | 1.225 kg/m³ |
+| Chord | 1 m |
+| Reynolds number | 2.054 × 10⁶ |
+| Final lift coefficient, CL | 0.0000452 |
+| Final drag coefficient, CD | 0.0086023 |
+| Final moment coefficient, Cm | 0.0000230 |
+| Final-20% mean CL | -0.0000609 |
+| Final-20% mean CD | 0.0086030 |
+| Final-20% mean Cm | 0.0000227 |
+| k-bounding messages | 0 |
 
-```text
-automated-airfoil-multiphysics-optimisation/
-├── notebooks/
-│   ├── Main.ipynb
-│   └── Development.ipynb
-├── src/
-├── config/
-├── results/
-├── docs/
-├── .gitignore
-└── README.md
-```
+This is a preliminary single-case result, not yet a mesh-independence or experimental-validation claim. The near-zero lift is consistent with the symmetric airfoil and zero-angle test condition; the difference between the final value and the final-20% mean should be considered when assessing stability.
 
-- **Main.ipynb** – primary, organised project workflow.
-- **Development.ipynb** – separate workspace for experiments, debugging, and testing. It may be kept out of the public release if it contains temporary outputs or machine-specific information.
-- **src/** – reusable Python modules as the notebook workflow is stabilised.
-- **config/** – simulation and study configuration.
-- **results/** – selected, verified outputs and plots; large generated case directories and meshes should not be committed by default.
-- **docs/** – workflow notes, technical decisions, and validation documentation.
+## Repository layout
 
-Some directories may be added as the project develops.
+- `notebooks/Main.ipynb` – primary workflow.
+- `notebooks/Development.ipynb` – experimental and debugging work.
+- `src/` – reusable Python modules being separated from the notebooks.
+- `results/` – selected, traceable outputs.
+- `docs/` – setup, decisions and validation notes.
 
-## Tools and technologies
+## Tools
 
-- Python
-- Jupyter Notebook
-- Gmsh
-- OpenFOAM
+Python · Jupyter · Gmsh · OpenFOAM
 
-Additional tools under consideration for future stages include SMT for surrogate modelling and CalculiX for structural analysis. The RCS modelling approach has not yet been selected.
+## Next steps
 
-## Planned development
+Stabilise the sweep and CSV pipeline, validate the CFD setup, expand the dataset, then investigate surrogate modelling and optimisation. CalculiX-based structural analysis and RCS modelling are planned extensions; they are not implemented yet.
 
-- Stabilise and validate the automated CFD case-generation and execution workflow.
-- Improve sweep management, result recording, and reproducibility.
-- Build and verify a CFD dataset across airfoil geometries and operating conditions.
-- Investigate surrogate modelling to reduce the number of expensive CFD evaluations required during design exploration.
-- Develop an optimisation loop that validates promising surrogate predictions with physics-based simulations.
-- Extend the framework to structural analysis and RCS modelling, then investigate multidisciplinary optimisation.
-
-## Reproducibility
-
-The project is being developed with Python and OpenFOAM in a Linux environment. Exact dependency versions, installation instructions, solver settings, and validated benchmark cases will be documented as the workflow is consolidated.
-
-At this stage, the repository should be treated as an active engineering project rather than a packaged, one-command installation.
-
-## Results and validation
-
-Results will be added here only when the corresponding simulation setup, run status, and post-processing have been checked. Numerical results should be accompanied by their operating conditions and relevant mesh/solver information so that they can be interpreted in context.
-
-## Author
-
-Developed by [CFDandBeyond](https://github.com/CFDandBeyond).
